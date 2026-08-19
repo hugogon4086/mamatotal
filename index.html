@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a78d6">
+<meta name="description" content="Registra y sigue tu glucosa, tensión arterial, síntomas y los movimientos de tu bebé de forma privada, todo guardado en tu propio teléfono.">
+<title>Mamá Total · Control de embarazo</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="app-header-inner">
+    <span class="app-logo" aria-hidden="true">✚</span>
+    <div>
+      <h1>Mamá Total</h1>
+      <p class="app-subtitle">Cuidando de ti y de tu bebé, día a día</p>
+    </div>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- ===== REGISTRAR ===== -->
+  <section id="tab-registrar" class="tab active" aria-labelledby="nav-registrar">
+    <div id="profile-banner"></div>
+    <div class="card today-summary" id="today-summary"></div>
+
+    <div class="type-picker" id="type-picker">
+      <button class="type-btn" data-type="glucosa">
+        <span class="type-icon">🩸</span><span>Glucosa</span>
+      </button>
+      <button class="type-btn" data-type="tension">
+        <span class="type-icon">❤️</span><span>Tensión</span>
+      </button>
+      <button class="type-btn" data-type="sintoma">
+        <span class="type-icon">⚠️</span><span>Síntoma</span>
+      </button>
+      <button class="type-btn" data-type="nota">
+        <span class="type-icon">📝</span><span>Nota</span>
+      </button>
+      <button class="type-btn" data-type="movimiento">
+        <span class="type-icon">👶</span><span>Bebé</span>
+      </button>
+    </div>
+
+    <form id="form-glucosa" class="card entry-form hidden" data-form="glucosa">
+      <h2>Registrar glucosa</h2>
+      <label>Valor (mg/dL)
+        <input type="number" name="valor" min="20" max="700" step="1" required inputmode="numeric" placeholder="Ej. 95">
+      </label>
+      <label>Momento
+        <select name="momento">
+          <option value="Ayunas">Ayunas</option>
+          <option value="Antes de comer">Antes de comer</option>
+          <option value="Después de comer">Después de comer (2h)</option>
+          <option value="Antes de dormir">Antes de dormir</option>
+          <option value="Otro">Otro</option>
+        </select>
+      </label>
+      <label>Fecha y hora
+        <input type="datetime-local" name="datetime" required>
+      </label>
+      <label>Nota (opcional)
+        <textarea name="nota" rows="2" placeholder="Detalles adicionales…"></textarea>
+      </label>
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" data-cancel>Cancelar</button>
+        <button type="submit" class="btn-primary">Guardar</button>
+      </div>
+    </form>
+
+    <form id="form-tension" class="card entry-form hidden" data-form="tension">
+      <h2>Registrar tensión arterial</h2>
+      <div class="form-row">
+        <label>Sistólica (mmHg)
+          <input type="number" name="sistolica" min="50" max="260" step="1" required inputmode="numeric" placeholder="120">
+        </label>
+        <label>Diastólica (mmHg)
+          <input type="number" name="diastolica" min="30" max="180" step="1" required inputmode="numeric" placeholder="80">
+        </label>
+      </div>
+      <label>Pulso (lpm, opcional)
+        <input type="number" name="pulso" min="30" max="220" step="1" inputmode="numeric" placeholder="Ej. 72">
+      </label>
+      <label>Fecha y hora
+        <input type="datetime-local" name="datetime" required>
+      </label>
+      <label>Nota (opcional)
+        <textarea name="nota" rows="2" placeholder="Detalles adicionales…"></textarea>
+      </label>
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" data-cancel>Cancelar</button>
+        <button type="submit" class="btn-primary">Guardar</button>
+      </div>
+    </form>
+
+    <form id="form-sintoma" class="card entry-form hidden" data-form="sintoma">
+      <h2>Registrar síntoma</h2>
+      <label>Tipo de síntoma
+        <select name="sintomaTipo" id="sintoma-tipo-select" required></select>
+      </label>
+      <div id="nuevo-sintoma-wrap" class="hidden">
+        <label>Nombre del nuevo síntoma
+          <input type="text" id="nuevo-sintoma-input" placeholder="Ej. Mareo">
+        </label>
+        <button type="button" class="btn-secondary btn-small" id="btn-agregar-sintoma">Agregar a la lista</button>
+      </div>
+      <label>Intensidad
+        <select name="intensidad">
+          <option value="Leve">Leve</option>
+          <option value="Moderada">Moderada</option>
+          <option value="Severa">Severa</option>
+        </select>
+      </label>
+      <label>Fecha y hora
+        <input type="datetime-local" name="datetime" required>
+      </label>
+      <label>Nota (opcional)
+        <textarea name="nota" rows="2" placeholder="Detalles adicionales…"></textarea>
+      </label>
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" data-cancel>Cancelar</button>
+        <button type="submit" class="btn-primary">Guardar</button>
+      </div>
+    </form>
+
+    <form id="form-nota" class="card entry-form hidden" data-form="nota">
+      <h2>Nueva nota</h2>
+      <label>¿Qué quieres anotar?
+        <textarea name="nota" rows="3" required placeholder="Escribe aquí…"></textarea>
+      </label>
+      <label>Fecha y hora
+        <input type="datetime-local" name="datetime" required>
+      </label>
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" data-cancel>Cancelar</button>
+        <button type="submit" class="btn-primary">Guardar</button>
+      </div>
+    </form>
+
+    <form id="form-movimiento" class="card entry-form hidden" data-form="movimiento">
+      <h2>Movimiento del bebé</h2>
+      <p class="muted-text">¿Has sentido que el bebé se mueve?</p>
+      <div class="movement-picker" id="movement-picker">
+        <button type="button" class="movement-btn" data-value="si">
+          <span class="movement-icon">👶</span><span>Sí, sentí movimiento</span>
+        </button>
+        <button type="button" class="movement-btn" data-value="no">
+          <span class="movement-icon">🤍</span><span>No he sentido movimiento</span>
+        </button>
+      </div>
+      <input type="hidden" name="sintio" id="movimiento-sintio-input">
+      <label>Fecha y hora
+        <input type="datetime-local" name="datetime" required>
+      </label>
+      <label>Nota (opcional)
+        <textarea name="nota" rows="2" placeholder="Ej. Se movió menos que ayer…"></textarea>
+      </label>
+      <p class="disclaimer" style="margin-top:-6px;">Si no sientes movimiento durante varias horas o notas un cambio brusco en el patrón habitual, contacta a tu médico u obstetra sin esperar.</p>
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" data-cancel>Cancelar</button>
+        <button type="submit" class="btn-primary">Guardar</button>
+      </div>
+    </form>
+
+    <div id="ultimos-registros"></div>
+  </section>
+
+  <!-- ===== HISTORIAL ===== -->
+  <section id="tab-historial" class="tab" aria-labelledby="nav-historial">
+    <div class="print-only" id="print-header"></div>
+    <div class="filter-row" id="historial-filtros">
+      <button class="chip active" data-filter="todos">Todos</button>
+      <button class="chip" data-filter="glucosa">Glucosa</button>
+      <button class="chip" data-filter="tension">Tensión</button>
+      <button class="chip" data-filter="sintoma">Síntomas</button>
+      <button class="chip" data-filter="nota">Notas</button>
+      <button class="chip" data-filter="movimiento">Bebé</button>
+    </div>
+    <div id="historial-lista" class="historial-lista"></div>
+  </section>
+
+  <!-- ===== GRÁFICAS ===== -->
+  <section id="tab-graficas" class="tab" aria-labelledby="nav-graficas">
+    <div class="filter-row">
+      <button class="chip active" data-range="7">7 días</button>
+      <button class="chip" data-range="30">30 días</button>
+      <button class="chip" data-range="90">90 días</button>
+    </div>
+
+    <div class="card">
+      <h2>Movimiento del bebé</h2>
+      <p class="muted-text">Últimos 7 días</p>
+      <div class="movement-strip" id="movement-strip"></div>
+    </div>
+
+    <div class="card">
+      <h2>Glucosa (mg/dL)</h2>
+      <div class="stats-row" id="stats-glucosa"></div>
+      <div class="chart-wrap"><canvas id="chart-glucosa" height="220"></canvas></div>
+      <p class="chart-empty hidden" id="chart-glucosa-empty">Aún no hay suficientes registros de glucosa en este rango.</p>
+    </div>
+
+    <div class="card">
+      <h2>Tensión arterial (mmHg)</h2>
+      <div class="stats-row" id="stats-tension"></div>
+      <div class="chart-wrap"><canvas id="chart-tension" height="220"></canvas></div>
+      <p class="chart-empty hidden" id="chart-tension-empty">Aún no hay suficientes registros de tensión en este rango.</p>
+    </div>
+
+    <p class="disclaimer">Esta información es solo para tu seguimiento personal, se basa en rangos de referencia generales y no sustituye el diagnóstico ni el consejo de un profesional de la salud.</p>
+  </section>
+
+  <!-- ===== AJUSTES ===== -->
+  <section id="tab-ajustes" class="tab" aria-labelledby="nav-ajustes">
+
+    <div class="card" id="card-perfil">
+      <h2>Tu perfil</h2>
+      <p class="muted-text">Estos datos son solo para ti: personalizan la app y calculan tu semana de embarazo automáticamente, cada día que la abras.</p>
+      <label>Tu nombre (opcional)
+        <input type="text" id="input-perfil-nombre" placeholder="Ej. María">
+      </label>
+      <label>¿Cómo quieres calcular tus semanas?
+        <select id="input-perfil-metodo">
+          <option value="fum">Por fecha de última regla (FUM)</option>
+          <option value="fpp">Por fecha probable de parto (la que te dio tu médico)</option>
+        </select>
+      </label>
+      <label id="perfil-fecha-label"><span id="perfil-fecha-label-text">Fecha de última regla</span>
+        <input type="date" id="input-perfil-fecha">
+      </label>
+      <p class="muted-text" id="perfil-preview"></p>
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" id="btn-borrar-perfil">Borrar perfil</button>
+        <button type="button" class="btn-primary" id="btn-guardar-perfil">Guardar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Tipos de síntomas</h2>
+      <p class="muted-text">Administra la lista de síntomas que aparecen al registrar.</p>
+      <div id="lista-tipos-sintomas" class="tag-list"></div>
+      <div class="form-row">
+        <input type="text" id="input-nuevo-tipo" placeholder="Nuevo tipo de síntoma">
+        <button type="button" class="btn-secondary btn-small" id="btn-nuevo-tipo">Agregar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Recordatorios</h2>
+      <p class="muted-text">Recibe un aviso en el teléfono para no olvidar registrar tus datos. Funciona mejor mientras la app permanece instalada y con notificaciones permitidas; el navegador no siempre puede avisarte si la app lleva mucho tiempo cerrada por completo.</p>
+      <button type="button" class="btn-secondary btn-small" id="btn-permiso-notif">Permitir notificaciones</button>
+      <p class="notif-status" id="notif-status"></p>
+      <div id="lista-recordatorios" class="reminder-list"></div>
+      <div class="form-row form-row-reminder">
+        <input type="time" id="input-recordatorio-hora" value="08:00">
+        <input type="text" id="input-recordatorio-label" placeholder="Ej. Medir glucosa en ayunas">
+        <button type="button" class="btn-secondary btn-small" id="btn-nuevo-recordatorio">Agregar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Exportar</h2>
+      <p class="muted-text">Descarga tu historial completo para llevarlo al médico o guardarlo como respaldo.</p>
+      <div class="form-actions form-actions-stack">
+        <button type="button" class="btn-secondary" id="btn-exportar-csv">Descargar CSV</button>
+        <button type="button" class="btn-secondary" id="btn-exportar-pdf">Exportar / Imprimir PDF</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Datos</h2>
+      <p class="muted-text">Todos tus datos se guardan únicamente en este dispositivo, en este navegador. Nadie más tiene acceso a ellos.</p>
+      <div class="form-actions form-actions-stack">
+        <button type="button" class="btn-secondary" id="btn-backup">Hacer respaldo (JSON)</button>
+        <label class="btn-secondary btn-file">
+          Restaurar respaldo
+          <input type="file" id="input-restaurar" accept="application/json" class="hidden">
+        </label>
+        <button type="button" class="btn-danger" id="btn-borrar-todo">Borrar todos los datos</button>
+      </div>
+    </div>
+
+    <p class="app-version">Mamá Total · v1.2 · datos 100% locales</p>
+  </section>
+
+</main>
+
+<nav class="tabbar" id="tabbar">
+  <button class="tab-btn active" id="nav-registrar" data-tab="registrar">
+    <span aria-hidden="true">📝</span><span>Registrar</span>
+  </button>
+  <button class="tab-btn" id="nav-historial" data-tab="historial">
+    <span aria-hidden="true">📋</span><span>Historial</span>
+  </button>
+  <button class="tab-btn" id="nav-graficas" data-tab="graficas">
+    <span aria-hidden="true">📈</span><span>Gráficas</span>
+  </button>
+  <button class="tab-btn" id="nav-ajustes" data-tab="ajustes">
+    <span aria-hidden="true">⚙️</span><span>Ajustes</span>
+  </button>
+</nav>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="confirm-modal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <p id="confirm-modal-text"></p>
+    <div class="form-actions">
+      <button type="button" class="btn-secondary" id="confirm-modal-cancel">Cancelar</button>
+      <button type="button" class="btn-danger" id="confirm-modal-ok">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<script src="vendor/chart.umd.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
